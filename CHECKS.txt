@@ -1,0 +1,45 @@
+Blender 4.5.18 LTS | EEVEE | Windows x64 / 2026-12-27
+blender -b --factory-startup --disable-autoexec 01_project/RELAY.blend --python-exit-code 13 -t 5 --python 01_project/verify.py -- images
+PASS 01 timeline and units
+SETTINGS PNG 16 RGB 1280 720 100 BLENDER_EEVEE_NEXT 8 Standard //..\04_render\SH01\####
+PASS 02 RGB16 and EEVEE settings
+PASS 03 self contained and keyed
+PASS 04 bound cameras vs shotlist
+PASS 05 two 15-bone rigs with bound geometry
+META 2041 46 54 1260 [] (0.0039992667734622955, 'PLUM', 381, 'L') (0.04207621514797211, 454)
+READ [(1, -2.8357, -0.8709, 0.9169, 0.039), (140, -1.5851, -0.2779, 1.3562, 0.0), (153, 0.0409, -0.3172, 2.7792, 0.5), (166, 1.6669, -0.3564, 1.324, 1.0), (294, 1.8605, -0.411, 1.3777, 1.0), (309, 0.2188, -0.3033, 3.2679, 0.0), (324, -1.4229, -0.1955, 1.326, -1.0), (462, -1.7362, -0.5454, 1.3516, -1.0), (474, -0.103, -0.278, 2.5797, -0.5), (486, 1.5303, -0.0106, 1.3552, 0.0), (720, 1.1864, -1.0378, 1.2383, -0.075)]
+EXTREMES [(39.251775745829946, 294, 'RIG_PLUM upper_arm.L'), (36.79614492692088, 140, 'RIG_MOSS upper_arm.R'), (35.71567730211656, 462, 'RIG_MOSS upper_arm.R'), (31.49970888598034, 488, 'RIG_PLUM upper_arm.L'), (31.118529688780267, 326, 'RIG_MOSS upper_arm.R')] [(0.2842412569345307, 294, 'RIG_PLUM grip.L'), (0.2734749266043876, 326, 'RIG_MOSS grip.R'), (0.272879530402805, 168, 'RIG_PLUM grip.L')]
+CATCH 643 (1.9082797281243946e-06, 427) ARC 77 (2.9950963321688443e-07, 469) FREE (0.16347953128417372, 463) [(140, 166, 3.2519630193710327, 2.7792491912841797, 3.141592653589793, 1.7484556025237907e-07), (294, 324, 3.2834287881851196, 3.2679107189178467, 3.141592478744233, 3.4969112050475815e-07), (462, 486, 3.2664445638656616, 2.579665422439575, 3.141592478744233, 1.7484556025237907e-07)]
+PASS 06 marked handle follows switching hands
+PASS 07 left, right, left launches and ballistic paths
+PASS 08 framing during passes and moving cameras
+PASS 09 shoe clearance, signal change and two trains
+PASS 10 joint rotation and displacement per frame
+PASS 11 full turns and upright transfer at both ends
+PASS 12 720 numbered RGB16 PNG frames
+VERIFIED RELAY
+-- test-short [expected exit code 13]
+RuntimeError: 01 timeline and units
+-- test-format [expected exit code 13]
+RuntimeError: 02 RGB16 and EEVEE settings
+-- test-cut [expected exit code 13]
+RuntimeError: 04 bound cameras vs shotlist
+-- test-grip [expected exit code 13]
+RuntimeError: 06 marked handle follows switching hands
+-- test-arc [expected exit code 13]
+RuntimeError: 07 left, right, left launches and ballistic paths
+-- test-spin [expected exit code 13]
+RuntimeError: 11 full turns and upright transfer at both ends
+
+FFmpeg 7.1
+python 05_edit/encode.py ffmpeg
+DECODE RELAY.mp4 1280 720 30.0 s 10885977
+DECODE SH01_proxy.mp4 640 180 7.5 s 426039
+SHEET SH01 ['0001.png', '0090.png', '0180.png']
+DECODE SH02_proxy.mp4 640 180 7.5 s 386776
+SHEET SH02 ['0181.png', '0270.png', '0360.png']
+DECODE SH03_proxy.mp4 640 180 7.5 s 394511
+SHEET SH03 ['0361.png', '0450.png', '0540.png']
+DECODE SH04_proxy.mp4 640 180 7.5 s 423462
+SHEET SH04 ['0541.png', '0630.png', '0720.png']
+FINISHED

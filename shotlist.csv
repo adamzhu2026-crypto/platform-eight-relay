@@ -1,0 +1,5 @@
+shot,name,frame_in,frame_out,frames,camera,lens_in_mm,lens_out_mm
+SH01,Ready on eight,1,180,180,CAM_SH01,33.0,30.0
+SH02,Back the other way,181,360,180,CAM_SH02,36,30
+SH03,Last catch,361,540,180,CAM_SH03,39,31
+SH04,Test lights,541,720,180,CAM_SH04,32.0,31.0
